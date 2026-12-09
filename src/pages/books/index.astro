@@ -10,9 +10,7 @@ import config from "@/config";
 const page = await getEntry("pages", "books");
 
 if (!page) {
-  throw new Error(
-    "Missing content entry: `books.md` in `src/content/pages/`"
-  );
+  throw new Error("Missing content entry: `books.md` in `src/content/pages/`");
 }
 
 const { Content } = await render(page);

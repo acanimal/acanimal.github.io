@@ -5,7 +5,7 @@ description: "Technical books I have written."
 
 I like learn, explain and, when time gives me a chance, write. Write and transmit knowledge is complicated and requires time, at least for me, to structure what to say and how to say it.
 
-As Albert Einstein said: ***If you can't explain it simply, you don't understand it well enough***.
+As Albert Einstein said: _**If you can't explain it simply, you don't understand it well enough**_.
 
 ## The NodeJS cluster module
 
@@ -27,6 +27,6 @@ Hopefully for us NodeJS offers the cluster module that contains a set of functio
 
 ## OpenLayers Cookbook
 
-* [OpenLayers Cookbook](/books/openlayers-cookbook/): Published on 2012, this cookbook covers the most common situations of the day to day work with OpenLayers 2.
+- [OpenLayers Cookbook](/books/openlayers-cookbook/): Published on 2012, this cookbook covers the most common situations of the day to day work with OpenLayers 2.
 
 [![openlayers-cookbook](@/content/pages/images/openlayers-cookbook-cover.jpg)](/books/openlayers-cookbook/)

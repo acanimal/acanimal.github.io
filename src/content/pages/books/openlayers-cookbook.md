@@ -14,13 +14,13 @@ The book covers the main concepts about maps, layers, controls, protocols, even
 [![openlayers-cookbook](@/content/pages/images/openlayers-cookbook-cover.jpg)](https://www.packtpub.com/application-development/openlayers-cookbook)
 
 _Chapter 1: Web Mapping Basics_  
- _Chapter 2: Adding Raster Layers_  
- _Chapter 3: Working with Vector Layers_  
- _Chapter 4: Working with Events_  
- _Chapter 5: Adding Controls_  
- _Chapter 6: Theming_  
- _Chapter 7: Styling Features_  
- _Chapter 8: Beyond the Basics_
+_Chapter 2: Adding Raster Layers_  
+_Chapter 3: Working with Vector Layers_  
+_Chapter 4: Working with Events_  
+_Chapter 5: Adding Controls_  
+_Chapter 6: Theming_  
+_Chapter 7: Styling Features_  
+_Chapter 8: Beyond the Basics_
 
 The chapter organization tries to follow the _natural_ set of step required to learn OpenLayers from the beginning. Chapter 1 introduces the map related concepts, how it contains layers and how they can be handled. Chapters 2 and 3 shows how to work with the two kinds of layers: raster and vector. Chapters 4 and 5 describe the importance of events in web applications, the mechanism offered by OpenLayers and the main set of controls the framework implements. The chapters 6 and 7 are centered on changing the look and feel of our maps in addition to improve the look of vector features. Finally, the chapter 8 show some advanced concepts on how we can extend OpenLayers.
 
@@ -41,7 +41,7 @@ Additionally, I have a presentation summarizing the main concepts of OpenLayers 
 What others say about the book:
 
 [1st Book Review : OpenLayers Cookbook](http://www.geowebdeveloper.com/2012/10/05/1st-book-review-openlayers-cookbook/)  
- [Reviews at Amazon.com](http://www.amazon.com/OpenLayers-Cookbook-Perez-Antonio-Santiago/product-reviews/1849517843/ref=dp_top_cm_cr_acr_txt?ie=UTF8&showViewpoints=1)  
- [OpenLayers Cookbook review](http://amercader.net/blog/2012/10/openlayers-cookbook-review)  
- [Book Review: OpenLayers Cookbook](http://www.geowebguru.com/book-reviews/294-book-review-openlayers-cookbook)  
- [OpenLayers Cookbook](http://geomaticblog.net/2012/10/11/openlayers-cookbook/)
+[Reviews at Amazon.com](http://www.amazon.com/OpenLayers-Cookbook-Perez-Antonio-Santiago/product-reviews/1849517843/ref=dp_top_cm_cr_acr_txt?ie=UTF8&showViewpoints=1)  
+[OpenLayers Cookbook review](http://amercader.net/blog/2012/10/openlayers-cookbook-review)  
+[Book Review: OpenLayers Cookbook](http://www.geowebguru.com/book-reviews/294-book-review-openlayers-cookbook)  
+[OpenLayers Cookbook](http://geomaticblog.net/2012/10/11/openlayers-cookbook/)

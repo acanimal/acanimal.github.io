@@ -21,13 +21,13 @@ I tried to organise the book chapters in a natural order to understand the new a
 
 Next is the table of contents.
 
-*   The Map and the View
-*   Layers
-*   Data sources and formats
-*   Vector layers
-*   Events, listeners and properties
-*   Overlays
-*   Controls and Interactions
+- The Map and the View
+- Layers
+- Data sources and formats
+- Vector layers
+- Events, listeners and properties
+- Overlays
+- Controls and Interactions
 
 ###  Where can you find it?
 
