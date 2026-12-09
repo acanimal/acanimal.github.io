@@ -1,0 +1,39 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+export async function getStaticPaths() {
+  const books = await getCollection("pages", ({ id }) =>
+    id.startsWith("books/")
+  );
+  return books.map(book => ({
+    params: { slug: book.id.replace(/^books\//, "") },
+    props: { book },
+  }));
+}
+
+const { book } = Astro.props as { book: CollectionEntry<"pages"> };
+const { Content } = await render(book);
+---
+
+<Layout
+  title={`${book.data.title} | ${config.site.title}`}
+  description={book.data.description}
+  ogImage={book.data.ogImage}
+  canonicalURL={book.data.canonicalURL}
+>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={book.data.title} class="app-prose">
+    <Content />
+  </Main>
+
+  <Footer />
+</Layout>

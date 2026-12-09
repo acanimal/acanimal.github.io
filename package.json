@@ -34,6 +34,7 @@
     "typescript": "^6.0.3"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@pagefind/default-ui": "^1.6.0",
     "@shikijs/transformers": "^4.6.1",
     "@tailwindcss/typography": "^0.5.20",
