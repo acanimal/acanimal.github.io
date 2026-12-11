@@ -28,7 +28,7 @@ const items = await Promise.all(
 ---
 
 {items.some(({ Icon }) => Icon) && (
-  <div class="flex flex-none flex-col items-center justify-center gap-1 md:items-start">
+  <div class="flex flex-none flex-col items-center justify-center gap-1 sm:items-end">
     <span class="italic">Share this post:</span>
     <div class="text-center">
       {items.map(({ url, title, Icon }) =>

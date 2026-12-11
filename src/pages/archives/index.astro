@@ -1,5 +1,8 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
@@ -7,8 +10,12 @@ import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
 import { postFilter } from "@/utils/postFilter";
+import { resolveTimezone } from "@/utils/resolveTimezone";
 import { getPostsByGroupCondition } from "./_utils/getPostsByGroupCondition";
 import config from "@/config";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 // Redirect to 404 page if `showArchives` config is false
 if (!config.features.showArchives) {
@@ -18,6 +25,13 @@ if (!config.features.showArchives) {
 const posts = await getCollection("posts");
 const filteredPosts = posts.filter(postFilter);
 const monthFormatter = new Intl.DateTimeFormat("en", { month: "long" });
+
+// Group by the calendar day the post's byline shows (see Datetime.astro),
+// not by the build machine's local zone.
+const publishDate = (post: CollectionEntry<"posts">) =>
+  dayjs(post.data.pubDatetime).tz(
+    resolveTimezone(post.data.timezone ?? config.site.timezone)
+  );
 ---
 
 <Layout title={`Archives | ${config.site.title}`}>
@@ -27,19 +41,17 @@ const monthFormatter = new Intl.DateTimeFormat("en", { month: "long" });
 
   <Main pageTitle="Archives" pageDesc="All the articles I've archived.">
     {Object.entries(
-      getPostsByGroupCondition(filteredPosts, post =>
-        post.data.pubDatetime.getFullYear()
-      )
+      getPostsByGroupCondition(filteredPosts, post => publishDate(post).year())
     )
       .sort(([yearA], [yearB]) => Number(yearB) - Number(yearA))
       .map(([year, yearGroup]) => (
         <div>
-          <span class="text-2xl font-bold">{year}</span>
+          <span class="text-2xl font-bold">{year}</span>{" "}
           <sup class="text-muted-foreground text-sm">{yearGroup.length}</sup>
           {Object.entries(
             getPostsByGroupCondition(
               yearGroup,
-              post => post.data.pubDatetime.getMonth() + 1
+              post => publishDate(post).month() + 1
             )
           )
             .sort(([monthA], [monthB]) => Number(monthB) - Number(monthA))
@@ -50,7 +62,7 @@ const monthFormatter = new Intl.DateTimeFormat("en", { month: "long" });
                     {monthFormatter.format(
                       new Date(2000, Number(month) - 1, 1)
                     )}
-                  </span>
+                  </span>{" "}
                   <sup class="text-muted-foreground text-xs">
                     {monthGroup.length}
                   </sup>

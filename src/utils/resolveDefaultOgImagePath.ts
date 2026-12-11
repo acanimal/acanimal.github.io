@@ -1,6 +1,9 @@
 import type { ResolvedAstroPaperConfig } from "@/types/config";
 
-const publicFiles = import.meta.glob("/public/*", { eager: false });
+const publicFiles = import.meta.glob("/public/*", {
+  eager: false,
+  query: "?url",
+});
 
 function existsInPublic(filename: string): boolean {
   return `/public/${filename}` in publicFiles;
