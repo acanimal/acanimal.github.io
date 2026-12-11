@@ -5,6 +5,8 @@ import { resolveDefaultOgImagePath } from "@/utils/resolveDefaultOgImagePath";
 import config from "@/config";
 import { ahrefWebAnalyticsKey } from "@/astro-paper.config";
 import "@/styles/global.css";
+import CustomHead from "@/custom/Head.astro";
+import CustomBodyEnd from "@/custom/BodyEnd.astro";
 
 type Props = {
   title?: string;
@@ -30,7 +32,7 @@ const rssHref = "/rss.xml";
 <html
   dir={site.dir ?? "ltr"}
   lang={site.lang}
-  class="overflow-y-scroll scroll-smooth"
+  class="overflow-y-scroll motion-safe:scroll-smooth"
 >
   <head>
     <meta charset="UTF-8" />
@@ -115,11 +117,14 @@ const rssHref = "/rss.xml";
     </script>
 
     <ClientRouter />
+
+    <CustomHead {title} {description} />
   </head>
   <body class="bg-background font-app text-foreground selection:bg-accent/75 selection:text-accent-foreground flex min-h-svh flex-col">
     <slot />
     <script>
       import "@/scripts/theme";
     </script>
+    <CustomBodyEnd />
   </body>
 </html>
